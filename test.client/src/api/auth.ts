@@ -2,7 +2,7 @@ import axios from 'axios';
 import { apiErrorSchema, type LoginInput, type RegisterInput } from '../schemas/auth';
 
 const api = axios.create({
-    baseURL: `${import.meta.env.VITE_API_BASE_IURL}/auth`
+    baseURL: `/api/auth`
 });
 
 export async function login(data: LoginInput): Promise<void> {

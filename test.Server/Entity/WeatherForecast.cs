@@ -1,4 +1,4 @@
-namespace test.Server
+namespace test.Server.Entity
 {
     public class WeatherForecast
     {

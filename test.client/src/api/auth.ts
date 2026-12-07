@@ -30,6 +30,12 @@ export async function getCurrentUser(): Promise<User | null> {
     }
 }
 
+export async function logout(): Promise<void> {
+    await api.post('/account/logout', null, {
+        baseURL: '/api'
+    });
+}
+
 export function getErrorMessage(error: unknown): string {
     const fallback = 'Something went wrong. Please try again.';
 

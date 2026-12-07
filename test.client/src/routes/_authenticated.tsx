@@ -1,0 +1,52 @@
+import { Outlet, createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
+import axios from 'axios';
+
+import { getCurrentUser, getErrorMessage, logout } from '../api/auth';
+
+export const Route = createFileRoute('/_authenticated')({
+    beforeLoad: async () => {
+        const currentUser = await getCurrentUser();
+        if (!currentUser) throw redirect({ to: '/login' });
+        return { currentUser };
+    },
+    component: AuthenticatedLayout,
+});
+
+function AuthenticatedLayout() {
+    const navigate = useNavigate();
+    const { currentUser } = Route.useRouteContext();
+    const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    
+    const handleLogout = async () => {
+        setIsLoading(true);
+        setError('');
+
+        try {
+            await logout();
+            await navigate({ to: '/login' });
+        } catch (err) {
+            if (axios.isAxiosError(err) && err.response?.status === 401) {
+                await navigate({ to: '/login' });
+                return;
+            }
+            setError(getErrorMessage(err));
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    return(
+        <div>
+            <div>
+                <p>{currentUser.email}</p>
+                <button type='button' onClick={handleLogout} disabled={isLoading}>
+                    {isLoading ? 'Logging out...' : 'Log out'}
+                </button>
+            </div>
+            {error && <p role='alert'>{error}</p>}
+            <Outlet />
+        </div>
+    );
+}

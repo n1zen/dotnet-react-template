@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { apiErrorSchema, userSchema, type LoginInput, type RegisterInput, type User } from '../schemas/auth';
+import { userSchema, type LoginInput, type RegisterInput, type User } from '../schemas/auth';
+import { apiErrorSchema } from '../schemas/error';
 
 const api = axios.create({
     baseURL: `/api/auth`

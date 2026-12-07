@@ -1,5 +1,5 @@
-import axios from 'axios';
-import { apiErrorSchema, type LoginInput, type RegisterInput } from '../schemas/auth';
+import axios, { AxiosError } from 'axios';
+import { apiErrorSchema, userSchema, type LoginInput, type RegisterInput, type User } from '../schemas/auth';
 
 const api = axios.create({
     baseURL: `/api/auth`
@@ -16,6 +16,18 @@ export async function register(data: RegisterInput): Promise<void> {
         email: data.email,
         password: data.password
     });
+}
+
+export async function getCurrentUser(): Promise<User | null> {
+    try {
+        const response = await api.get('/manage/info');
+        return userSchema.parse(response.data);
+    } catch (err) {
+        if (axios.isAxiosError(err) && err.response?.status === 401) {
+            return null;
+        } 
+        throw err;
+    }
 }
 
 export function getErrorMessage(error: unknown): string {

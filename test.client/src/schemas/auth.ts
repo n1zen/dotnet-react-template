@@ -22,6 +22,11 @@ export const registerSchema = z.object({
     path: ['confirmPassword']
 });
 
+export const userSchema = z.object({
+    email: z.email(),
+    isEmailConfirmed: z.boolean()
+});
+
 export const apiErrorSchema = z.record(z.string(), z.array(z.string()));
 
 export type LoginInput = z.infer<typeof loginSchema>;
@@ -29,3 +34,5 @@ export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 
 export type ApiError = z.infer<typeof apiErrorSchema>;
+
+export type User = z.infer<typeof userSchema>;

@@ -1,6 +1,20 @@
+using Microsoft.EntityFrameworkCore;
+using test.Server.Data;
+using test.Server.Entity;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+// Db Context
+builder.Services.AddDbContext<AppDbContext>(options =>
+   options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Register the Identity services
+builder.Services.AddIdentityApiEndpoints<AppUser>()
+    .AddEntityFrameworkStores<AppDbContext>();
+// Add Authentication & Authorization
+builder.Services.AddAuthorization();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -19,9 +33,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Authentication & Authorization
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Map Identity API Endpoints
+app.MapGroup("/api/auth")
+    .MapIdentityApi<AppUser>();
 
 app.MapFallbackToFile("/index.html");
 

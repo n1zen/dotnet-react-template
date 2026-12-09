@@ -60,60 +60,62 @@ function RegisterPage() {
         await navigate({ to: '/login' })
     }
     return (
-        <Card className='w-full max-w-sm'>
-            <CardHeader>
-                <CardTitle>Register an account</CardTitle>
-                <CardDescription>
-                    Enter your email and password to create an account
-                </CardDescription>
-            </CardHeader>
-            <form onSubmit={handleSubmit} noValidate>
-                <CardContent>
-                    <div className='flex flex-col gap-6'>
-                        <div className='grid gap-2'>
-                            <Label htmlFor='email'>Email</Label>
-                            <Input
-                                id='email'
-                                type='email'
-                                autoComplete='email'
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder='m@example.com'
-                                required
-                            / >
+        <div className='flex items-center justify-center my-16'>
+            <Card className='w-full max-w-sm'>
+                <CardHeader>
+                    <CardTitle>Register an account</CardTitle>
+                    <CardDescription>
+                        Enter your email and password to create an account
+                    </CardDescription>
+                </CardHeader>
+                <form onSubmit={handleSubmit} noValidate>
+                    <CardContent>
+                        <div className='flex flex-col gap-6'>
+                            <div className='grid gap-2'>
+                                <Label htmlFor='email'>Email</Label>
+                                <Input
+                                    id='email'
+                                    type='email'
+                                    autoComplete='email'
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder='m@example.com'
+                                    required
+                                / >
+                            </div>
+                            <div className='grid gap-2'>
+                                <Label htmlFor='password'>Password</Label>
+                                <Input
+                                    id='password'
+                                    type='password'
+                                    autoComplete='new-password'
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                / >
+                            </div>
+                            <div className='grid gap-2'>
+                                <Label htmlFor='confirmPassword'>Confirm Password</Label>
+                                <Input
+                                    id='confirmPassword'
+                                    type='password'
+                                    autoComplete='new-password'
+                                    value={confirmPassword}
+                                    onChange={(e) => setConfirmPassword(e.target.value)}
+                                    required
+                                / >
+                            </div>
                         </div>
-                        <div className='grid gap-2'>
-                            <Label htmlFor='password'>Password</Label>
-                            <Input
-                                id='password'
-                                type='password'
-                                autoComplete='new-password'
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                required
-                            / >
-                        </div>
-                        <div className='grid gap-2'>
-                            <Label htmlFor='confirmPassword'>Confirm Password</Label>
-                            <Input
-                                id='confirmPassword'
-                                type='password'
-                                autoComplete='new-password'
-                                value={confirmPassword}
-                                onChange={(e) => setConfirmPassword(e.target.value)}
-                                required
-                            / >
-                        </div>
-                    </div>
-                    {error && <p role='alert'>{error}</p>}    
-                </CardContent>
-                <CardFooter className='flex flex-col mt-4'>
-                    <Button type='submit' className='w-full' disabled={isSubmitting}>
-                        {isSubmitting ? 'Signing you up...' : 'Sign Up'}
-                    </Button>
-                    <Button variant='link' onClick={handleLogIn}>Already have an account?</Button>
-                </CardFooter>
-            </form>
-        </Card>
+                        {error && <p role='alert'>{error}</p>}    
+                    </CardContent>
+                    <CardFooter className='flex flex-col mt-4'>
+                        <Button type='submit' className='w-full' disabled={isSubmitting}>
+                            {isSubmitting ? 'Signing you up...' : 'Sign Up'}
+                        </Button>
+                        <Button variant='link' onClick={handleLogIn}>Already have an account?</Button>
+                    </CardFooter>
+                </form>
+            </Card>
+        </div>
     );
 }

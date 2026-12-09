@@ -60,56 +60,58 @@ function LoginPage() {
         await navigate({ to: '/register' })
     }
     return(
-        <Card className='w-full max-w-sm'>
-            <CardHeader>
-                <CardTitle>Login to your account</CardTitle>
-                <CardDescription>
-                    Enter your email and password below to login to your account
-                </CardDescription>
-            </CardHeader>
-            <form onSubmit={handleSubmit} noValidate>    
-            <CardContent>
-                <div className='flex flex-col gap-6'>
-                    <div className='grid gap-2'>
-                        <Label htmlFor='email'>Email</Label>
-                        <Input
-                            id='email'
-                            type='email'
-                            autoComplete='email'
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder='m@example.com'
-                            required
-                        / >
-                    </div>
-                    <div className='grid gap-2'>
-                        <div className="flex items-center">
-                            <Label htmlFor='password'>Password</Label>
-                            <a href='#'
-                                className='ml-auto inline-block text-sm underline-offset-4 hover:underline'
-                            >
-                                Forgot your password?
-                           </a>
+        <div className='flex items-center justify-center my-16'>
+            <Card className='w-full max-w-sm'>
+                <CardHeader>
+                    <CardTitle>Login to your account</CardTitle>
+                    <CardDescription>
+                        Enter your email and password below to login to your account
+                    </CardDescription>
+                </CardHeader>
+                <form onSubmit={handleSubmit} noValidate>    
+                <CardContent>
+                    <div className='flex flex-col gap-6'>
+                        <div className='grid gap-2'>
+                            <Label htmlFor='email'>Email</Label>
+                            <Input
+                                id='email'
+                                type='email'
+                                autoComplete='email'
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder='m@example.com'
+                                required
+                            / >
                         </div>
-                        <Input
-                            id='password'
-                            type='password'
-                            autoComplete='current-password'
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        / >
+                        <div className='grid gap-2'>
+                            <div className="flex items-center">
+                                <Label htmlFor='password'>Password</Label>
+                                <a href='#'
+                                    className='ml-auto inline-block text-sm underline-offset-4 hover:underline'
+                                >
+                                    Forgot your password?
+                            </a>
+                            </div>
+                            <Input
+                                id='password'
+                                type='password'
+                                autoComplete='current-password'
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            / >
+                        </div>
                     </div>
-                </div>
-                {error && <p role='alert'>{error}</p>}    
-            </CardContent>
-            <CardFooter className='flex flex-col mt-4'>
-                <Button type='submit' className='w-full' disabled={isSubmitting}>
-                    {isSubmitting ? 'Logging in...' : 'Login'}
-                </Button>
-                <Button variant='link' onClick={handleSignUp}>Don't have an account?</Button>
-            </CardFooter>
-            </form>
-        </Card>
+                    {error && <p role='alert'>{error}</p>}    
+                </CardContent>
+                <CardFooter className='flex flex-col mt-4'>
+                    <Button type='submit' className='w-full' disabled={isSubmitting}>
+                        {isSubmitting ? 'Logging in...' : 'Login'}
+                    </Button>
+                    <Button variant='link' onClick={handleSignUp}>Don't have an account?</Button>
+                </CardFooter>
+                </form>
+            </Card>
+        </div>
     );
 }

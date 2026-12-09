@@ -6,7 +6,7 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    <div className='flex items-center justify-center my-16'>
+    <div>
         <Outlet />
     </div>
   );

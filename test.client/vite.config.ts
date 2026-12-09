@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import plugin from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import tailwindcss from '@tailwindcss/vite';
 import child_process from 'child_process';
 import { env } from 'process';
 
@@ -43,11 +44,12 @@ const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_H
 export default defineConfig({
     plugins: [
         tanstackRouter({ target: 'react', autoCodeSplitting: true }),
-        plugin()
+        plugin(),
+        tailwindcss()
     ],
     resolve: {
         alias: {
-            '@': fileURLToPath(new URL('./src', import.meta.url))
+            '@': fileURLToPath(new URL('./src', import.meta.url)),
         }
     },
     server: {

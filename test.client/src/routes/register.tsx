@@ -1,6 +1,18 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useState, type ComponentProps } from 'react';
 
+import { Button } from '@/components/ui/button';
+import {
+    Card, 
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardContent,
+    CardFooter 
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
 import { register, getErrorMessage } from '../api/auth';
 import { registerSchema } from '../schemas/auth';
 
@@ -43,40 +55,65 @@ function RegisterPage() {
             setIsSubmitting(false);
         }
     }
+
+    const handleLogIn = async () => {
+        await navigate({ to: '/login' })
+    }
     return (
-        <form onSubmit={handleSubmit} noValidate>
-            <h1>Register</h1>
-
-            <label htmlFor='email'>Email</label>
-            <input
-                id='email'
-                type='email'
-                autoComplete='email'
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-            />
-            <label htmlFor='password'>Password</label>
-            <input
-                id='password'
-                type='password'
-                autoComplete='new-password'
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            <label htmlFor='confirmPassword'>Confirm Password</label>
-            <input
-                id='confirmPassword'
-                type='password'
-                autoComplete='new-password'
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-            />
-
-            {error && <p role='alert'>{error}</p>}
-
-            <button type='submit' disabled={isSubmitting}>
-                {isSubmitting ? 'Registering...' : 'Register'}
-            </button>
-        </form>
+        <Card className='w-full max-w-sm'>
+            <CardHeader>
+                <CardTitle>Register an account</CardTitle>
+                <CardDescription>
+                    Enter your email and password to create an account
+                </CardDescription>
+            </CardHeader>
+            <form onSubmit={handleSubmit} noValidate>
+                <CardContent>
+                    <div className='flex flex-col gap-6'>
+                        <div className='grid gap-2'>
+                            <Label htmlFor='email'>Email</Label>
+                            <Input
+                                id='email'
+                                type='email'
+                                autoComplete='email'
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder='m@example.com'
+                                required
+                            / >
+                        </div>
+                        <div className='grid gap-2'>
+                            <Label htmlFor='password'>Password</Label>
+                            <Input
+                                id='password'
+                                type='password'
+                                autoComplete='new-password'
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            / >
+                        </div>
+                        <div className='grid gap-2'>
+                            <Label htmlFor='confirmPassword'>Confirm Password</Label>
+                            <Input
+                                id='confirmPassword'
+                                type='password'
+                                autoComplete='new-password'
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                required
+                            / >
+                        </div>
+                    </div>
+                    {error && <p role='alert'>{error}</p>}    
+                </CardContent>
+                <CardFooter className='flex flex-col mt-4'>
+                    <Button type='submit' className='w-full' disabled={isSubmitting}>
+                        {isSubmitting ? 'Signing you up...' : 'Sign Up'}
+                    </Button>
+                    <Button variant='link' onClick={handleLogIn}>Already have an account?</Button>
+                </CardFooter>
+            </form>
+        </Card>
     );
 }

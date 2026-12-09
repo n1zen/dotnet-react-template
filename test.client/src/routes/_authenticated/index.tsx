@@ -1,7 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 
 import { getWeatherForecast } from '../../api/weather';
-import '../../assets/App.css';
 
 export const Route = createFileRoute('/_authenticated/')({
     loader: async () => {

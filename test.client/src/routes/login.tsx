@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import { useForm } from '@tanstack/react-form';
 
 import { Button } from '@/components/ui/button';
@@ -21,9 +21,15 @@ import { Input } from '@/components/ui/input';
 import { login, getErrorMessage } from '../api/auth';
 import { loginSchema } from '../schemas/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { currentUserQueryOptions } from '@/queries/auth';
 
 export const Route = createFileRoute('/login')({
     component: LoginPage,
+    // redirect user to homepage if already logged in
+    beforeLoad: async ({ context }) => {
+        const currentUser = await context.queryClient.query(currentUserQueryOptions);
+        if (currentUser) throw redirect({ to: "/" });
+    }
 });
 
 function LoginPage() {

@@ -6,14 +6,7 @@ const api = axios.create({
     baseURL: '/weatherforecast'
 });
 
-export async function getWeatherForecast(): Promise<Forecast[] | null> {
-    try {
-        const response = await api.get('');
-        return z.array(forecastSchema).parse(response.data);
-    } catch (err) {
-        if (axios.isAxiosError(err) && err.response?.status === 401) {
-            return null;
-        }
-        throw err;
-    }
+export async function getWeatherForecast(): Promise<Forecast[]> {
+    const response = await api.get("");
+    return z.array(forecastSchema).parse(response.data);
 }

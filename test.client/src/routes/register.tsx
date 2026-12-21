@@ -45,7 +45,7 @@ function RegisterPage() {
         validators: {
             onSubmit: registerSchema
         },
-        onSubmit: async ({ value }) => {
+        onSubmit: ({ value }) => {
             registerMutation.mutate(value);
         }
     });

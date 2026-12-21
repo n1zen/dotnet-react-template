@@ -46,7 +46,7 @@ function LoginPage() {
         validators: {
             onSubmit: loginSchema
         },
-        onSubmit: async ({ value }) => {
+        onSubmit: ({ value }) => {
             loginMutation.mutate(value);
         }
     });

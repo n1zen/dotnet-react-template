@@ -9,7 +9,10 @@ import { useQueryClient } from '@tanstack/react-query';
 export const Route = createFileRoute('/_authenticated')({
     beforeLoad: async ({ context }) => {
         const currentUser = await context.queryClient.query(currentUserQueryOptions);
-        if (!currentUser) throw redirect({ to: '/login' });
+        if (!currentUser) {
+            context.queryClient.removeQueries();
+            throw redirect({ to: "/login" });
+        }
         return { currentUser };
     },
     component: AuthenticatedLayout,
@@ -32,6 +35,7 @@ function AuthenticatedLayout() {
             await navigate({ to: '/login' });
         } catch (err) {
             if (axios.isAxiosError(err) && err.response?.status === 401) {
+                queryClient.removeQueries();
                 await navigate({ to: '/login' });
                 return;
             }

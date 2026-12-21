@@ -22,6 +22,7 @@ import { login, getErrorMessage } from '../api/auth';
 import { loginSchema } from '../schemas/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { currentUserQueryOptions } from '@/queries/auth';
+import { Spinner } from '@/components/ui/spinner';
 
 export const Route = createFileRoute('/login')({
     component: LoginPage,
@@ -139,6 +140,7 @@ function LoginPage() {
                 <CardFooter className='flex flex-col mt-4'>
                     <Field orientation="vertical">
                         <Button type="submit" form="login-form" className="w-full" disabled={loginMutation.isPending}>
+                            {loginMutation.isPending && <Spinner />}
                             {loginMutation.isPending ? "Logging in..." : "Log In"}
                         </Button>
                         <Button variant="link" onClick={handleSignUp}>

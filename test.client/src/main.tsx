@@ -10,6 +10,7 @@ import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen'
 import './index.css'
 import { RouteError } from './components/error/route-error';
+import { RoutePending } from './components/info/route-pending';
 
 // Query
 const queryClient = new QueryClient({
@@ -39,6 +40,7 @@ const router = createRouter({
   routeTree,
   context: {queryClient},
   defaultErrorComponent: RouteError, 
+  defaultPendingComponent: RoutePending
 });
 
 declare module '@tanstack/react-router' {

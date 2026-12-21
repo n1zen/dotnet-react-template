@@ -9,6 +9,7 @@ import {
 import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen'
 import './index.css'
+import { RouteError } from './components/error/route-error';
 
 // Query
 const queryClient = new QueryClient({
@@ -36,7 +37,8 @@ const queryClient = new QueryClient({
 // Router
 const router = createRouter({ 
   routeTree,
-  context: {queryClient} 
+  context: {queryClient},
+  defaultErrorComponent: RouteError, 
 });
 
 declare module '@tanstack/react-router' {

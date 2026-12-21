@@ -88,7 +88,7 @@ function RegisterPage() {
                                                 value={field.state.value}
                                                 onBlur={field.handleBlur}
                                                 onChange={(e) => field.handleChange(e.target.value)}
-                                                aria-invalud={isInvalid}
+                                                aria-invalid={isInvalid}
                                                 placeholder="m@example.com"
                                                 autoComplete="email"
                                             />
@@ -114,7 +114,7 @@ function RegisterPage() {
                                                 value={field.state.value}
                                                 onBlur={field.handleBlur}
                                                 onChange={(e) => field.handleChange(e.target.value)}
-                                                aria-invalud={isInvalid}
+                                                aria-invalid={isInvalid}
                                                 autoComplete="new-password"
                                             />
                                             {isInvalid && (
@@ -139,7 +139,7 @@ function RegisterPage() {
                                                 value={field.state.value}
                                                 onBlur={field.handleBlur}
                                                 onChange={(e) => field.handleChange(e.target.value)}
-                                                aria-invalud={isInvalid}
+                                                aria-invalid={isInvalid}
                                                 autoComplete="new-password"
                                             />
                                             {isInvalid && (

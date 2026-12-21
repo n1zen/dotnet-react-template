@@ -1,6 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useForm } from '@tanstack/react-form';
-import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,7 +20,7 @@ import { Input } from '@/components/ui/input';
 
 import { login, getErrorMessage } from '../api/auth';
 import { loginSchema } from '../schemas/auth';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const Route = createFileRoute('/login')({
     component: LoginPage,
@@ -29,9 +28,18 @@ export const Route = createFileRoute('/login')({
 
 function LoginPage() {
     const navigate = useNavigate();
-    const [error, setError] = useState("");
     const queryClient = useQueryClient();
 
+    // calls Login user API
+    const loginMutation = useMutation({
+        mutationFn: login,
+        onSuccess: async () => {
+            queryClient.removeQueries();
+            await navigate({ to: "/" });
+        },
+    });
+
+    // Login form submission and validations
     const form = useForm({
         defaultValues: {
             email: "",
@@ -40,20 +48,12 @@ function LoginPage() {
         validators: {
             onSubmit: loginSchema
         },
-        onSubmit: async ({ value }) => {
-            setError("");
-
-            try {
-                await login(value);
-                queryClient.removeQueries();
-                await navigate({ to: "/" });
-            }
-            catch (err) {
-                setError(getErrorMessage(err));
-            }
+        onSubmit: ({ value }) => {
+            loginMutation.mutate(value);
         }
     });
 
+    // create an account
     const handleSignUp = async () => {
         await navigate({ to: '/register' })
     };
@@ -75,7 +75,7 @@ function LoginPage() {
                         }}
                     >
                         <FieldGroup>
-                            {error && <FieldError>{error}</FieldError>}
+                            {loginMutation.error && <FieldError>{getErrorMessage(loginMutation.error)}</FieldError>}
                             <form.Field
                                 name="email"
                                 children={(field) => {
@@ -132,13 +132,9 @@ function LoginPage() {
                 </CardContent>
                 <CardFooter className='flex flex-col mt-4'>
                     <Field orientation="vertical">
-                        <form.Subscribe selector={(s) => s.isSubmitting}>
-                            {(isSubmitting) => (
-                                <Button type="submit" form="login-form" className="w-full" disabled={isSubmitting}>
-                                    {isSubmitting ? "Logging in..." : "Login"}
-                                </Button>
-                            )}
-                        </form.Subscribe>
+                        <Button type="submit" form="login-form" className="w-full" disabled={loginMutation.isPending}>
+                            {loginMutation.isPending ? "Logging in..." : "Log In"}
+                        </Button>
                         <Button variant="link" onClick={handleSignUp}>
                             Don't have an account?
                         </Button>

@@ -4,6 +4,8 @@ import { forecastQueryOptions } from '@/queries/weather';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 export const Route = createFileRoute('/_authenticated/')({
+    
+    // Load forecasts
     loader: async ({ context }) => {
         const forecasts = await context.queryClient.query({ ...forecastQueryOptions, staleTime: "static" });
         if (!forecasts) throw redirect({ to: '/login' });
@@ -14,6 +16,8 @@ export const Route = createFileRoute('/_authenticated/')({
 
 
 function App() {
+
+    // fetch forecasts
     const { data: forecasts } = useSuspenseQuery(forecastQueryOptions);
 
     const contents = () => {

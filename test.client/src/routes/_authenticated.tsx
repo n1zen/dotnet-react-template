@@ -1,15 +1,19 @@
 import { Outlet, createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
-import axios from 'axios';
+import axios from "axios";
 
 import { getErrorMessage, logout } from '../api/auth';
 import { currentUserQueryOptions } from '@/queries/auth';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const Route = createFileRoute('/_authenticated')({
+
+    // checks if the current user is logged in
     beforeLoad: async ({ context }) => {
         const currentUser = await context.queryClient.query(currentUserQueryOptions);
-        if (!currentUser) throw redirect({ to: '/login' });
+        if (!currentUser) {
+            context.queryClient.removeQueries();
+            throw redirect({ to: "/login" });
+        }
         return { currentUser };
     },
     component: AuthenticatedLayout,
@@ -18,38 +22,37 @@ export const Route = createFileRoute('/_authenticated')({
 function AuthenticatedLayout() {
     const navigate = useNavigate();
     const { currentUser } = Route.useRouteContext();
-    const [error, setError] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
     const queryClient = useQueryClient();
-    
-    const handleLogout = async () => {
-        setIsLoading(true);
-        setError('');
 
-        try {
-            await logout();
-            queryClient.removeQueries();
-            await navigate({ to: '/login' });
-        } catch (err) {
-            if (axios.isAxiosError(err) && err.response?.status === 401) {
-                await navigate({ to: '/login' });
-                return;
-            }
-            setError(getErrorMessage(err));
-        } finally {
-            setIsLoading(false);
-        }
+    const leaveSession = async () => {
+        queryClient.removeQueries();
+        await navigate({ to: "/login" });
     }
 
+    // logs out the user
+    const logoutMutation = useMutation({
+        mutationFn: logout,
+        onSuccess: leaveSession,
+        onError: (error) => {
+            if(axios.isAxiosError(error) && error.response?.status === 401)
+                leaveSession();
+        }
+    });
+    
+    const handleLogout = () => {
+        logoutMutation.mutate();
+    }
+
+    // return authenticated root page
     return(
         <div>
             <div>
                 <p>{currentUser.email}</p>
-                <button type='button' onClick={handleLogout} disabled={isLoading}>
-                    {isLoading ? 'Logging out...' : 'Log out'}
+                <button type='button' onClick={handleLogout} disabled={logoutMutation.isPending}>
+                    {logoutMutation.isPending ? 'Logging out...' : 'Log out'}
                 </button>
             </div>
-            {error && <p role='alert'>{error}</p>}
+            {logoutMutation.error && <p role='alert'>{getErrorMessage(logoutMutation.error)}</p>}
             <Outlet />
         </div>
     );

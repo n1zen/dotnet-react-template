@@ -1,5 +1,6 @@
 import * as z from 'zod';
 
+// forecast structure and schema
 export const forecastSchema = z.object({
     date: z.string(),
     temperatureC: z.number(),

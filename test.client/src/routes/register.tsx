@@ -18,6 +18,7 @@ import {
     FieldError
 } from "@/components/ui/field";
 import { Input } from '@/components/ui/input';
+import { Spinner } from "@/components/ui/spinner";
 
 import { register, getErrorMessage } from '../api/auth';
 import { registerSchema } from '../schemas/auth';
@@ -164,6 +165,7 @@ function RegisterPage() {
                 <CardFooter className="flex flex-col mt-4">
                     <Field orientation="vertical">
                         <Button type="submit" form="register-form" className="w-full" disabled={registerMutation.isPending} >
+                            {registerMutation.isPending && <Spinner />}
                             {registerMutation.isPending ? "Signing you up..." : "Sign Up"}
                         </Button>
                         <Button variant="link" onClick={handleLogIn}>

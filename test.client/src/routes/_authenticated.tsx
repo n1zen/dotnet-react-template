@@ -1,9 +1,13 @@
 import { Outlet, createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import axios from "axios";
 
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+
 import { getErrorMessage, logout } from '../api/auth';
 import { currentUserQueryOptions } from '@/queries/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Separator } from '@base-ui/react/separator';
 
 export const Route = createFileRoute('/_authenticated')({
 
@@ -45,15 +49,19 @@ function AuthenticatedLayout() {
 
     // return authenticated root page
     return(
-        <div>
-            <div>
+        <div className="mx-auto max-w-3xl">
+            <header className="flex items-center justify-between py-2">
                 <p>{currentUser.email}</p>
-                <button type='button' onClick={handleLogout} disabled={logoutMutation.isPending}>
+                <Button type='button' size="sm" onClick={handleLogout} disabled={logoutMutation.isPending}>
+                    {logoutMutation.isPending && <Spinner />}
                     {logoutMutation.isPending ? 'Logging out...' : 'Log out'}
-                </button>
-            </div>
+                </Button>
+            </header>
+            <Separator />
             {logoutMutation.error && <p role='alert'>{getErrorMessage(logoutMutation.error)}</p>}
-            <Outlet />
+            <main className="py-2">
+                <Outlet />
+            </main>
         </div>
     );
 }

@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useMutation } from '@tanstack/react-query';
 import { useForm } from "@tanstack/react-form";
-import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -28,7 +28,13 @@ export const Route = createFileRoute('/register')({
 
 function RegisterPage() {
     const navigate = useNavigate();
-    const [error, setError] = useState('');
+    
+    const registerMutation = useMutation({
+        mutationFn: register,
+        onSuccess: async () => {
+            await navigate({ to: "/login" });
+        }
+    }); 
 
     const form = useForm({
         defaultValues: {
@@ -40,14 +46,7 @@ function RegisterPage() {
             onSubmit: registerSchema
         },
         onSubmit: async ({ value }) => {
-            setError("");
-
-            try {
-                await register(value);
-                await navigate({ to: "/login" });
-            } catch (err) {
-                setError(getErrorMessage(err));
-            }
+            registerMutation.mutate(value);
         }
     });
 
@@ -72,7 +71,7 @@ function RegisterPage() {
                             }}
                     >
                         <FieldGroup>
-                            {error && <FieldError>{error}</FieldError>}
+                            {registerMutation.error && <FieldError>{getErrorMessage(registerMutation.error)}</FieldError>}
                             <form.Field
                                 name="email"
                                 children={(field) => {
@@ -154,13 +153,9 @@ function RegisterPage() {
                 </CardContent>
                 <CardFooter className="flex flex-col mt-4">
                     <Field orientation="vertical">
-                        <form.Subscribe selector={(s) => s.isSubmitting}>
-                            {(isSubmitting) => (
-                                <Button type="submit" form="register-form" className="w-full" disabled={isSubmitting}>
-                                    {isSubmitting? "Signing up..." : "Sign Up"}
-                                </Button>
-                            )}
-                        </form.Subscribe>
+                        <Button type="submit" form="register-form" className="w-full" disabled={registerMutation.isPending} >
+                            {registerMutation.isPending ? "Signing you up..." : "Sign Up"}
+                        </Button>
                         <Button variant="link" onClick={handleLogIn}>
                             Already have an account?
                         </Button>

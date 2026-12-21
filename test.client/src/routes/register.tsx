@@ -1,5 +1,23 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useState, type ComponentProps } from 'react';
+import { useForm } from "@tanstack/react-form";
+import { useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import {
+    Card, 
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardContent,
+    CardFooter 
+} from '@/components/ui/card';
+import {
+    Field,
+    FieldGroup,
+    FieldLabel,
+    FieldError
+} from "@/components/ui/field";
+import { Input } from '@/components/ui/input';
 
 import { register, getErrorMessage } from '../api/auth';
 import { registerSchema } from '../schemas/auth';
@@ -8,75 +26,147 @@ export const Route = createFileRoute('/register')({
     component: RegisterPage,
 });
 
-type SubmitHandler = NonNullable<ComponentProps<'form'>['onSubmit']>;
-
 function RegisterPage() {
     const navigate = useNavigate();
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleSubmit: SubmitHandler = async (e) => {
-        e.preventDefault();
-        setError('');
+    const form = useForm({
+        defaultValues: {
+            email: "",
+            password: "",
+            confirmPassword: ""
+        },
+        validators: {
+            onSubmit: registerSchema
+        },
+        onSubmit: async ({ value }) => {
+            setError("");
 
-        const result = registerSchema.safeParse({
-            email,
-            password,
-            confirmPassword
-        });
-
-        if (!result.success) {
-            setError(result.error.issues[0].message);
-            return;
+            try {
+                await register(value);
+                await navigate({ to: "/login" });
+            } catch (err) {
+                setError(getErrorMessage(err));
+            }
         }
+    });
 
-        setIsSubmitting(true);
-        try {
-            await register(result.data);
-            await navigate({ to: '/login' });
-        } catch (err) {
-            setError(getErrorMessage(err));
-        } finally {
-            setIsSubmitting(false);
-        }
+    const handleLogIn = async () => {
+        await navigate({ to: '/login' })
     }
+
     return (
-        <form onSubmit={handleSubmit} noValidate>
-            <h1>Register</h1>
-
-            <label htmlFor='email'>Email</label>
-            <input
-                id='email'
-                type='email'
-                autoComplete='email'
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-            />
-            <label htmlFor='password'>Password</label>
-            <input
-                id='password'
-                type='password'
-                autoComplete='new-password'
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            <label htmlFor='confirmPassword'>Confirm Password</label>
-            <input
-                id='confirmPassword'
-                type='password'
-                autoComplete='new-password'
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-            />
-
-            {error && <p role='alert'>{error}</p>}
-
-            <button type='submit' disabled={isSubmitting}>
-                {isSubmitting ? 'Registering...' : 'Register'}
-            </button>
-        </form>
+        <div className='flex items-center justify-center my-16'>
+            <Card className='w-full max-w-sm'>
+                <CardHeader>
+                    <CardTitle>Register an account</CardTitle>
+                    <CardDescription>
+                        Enter your email and password to create an account
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <form id="register-form" noValidate
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                form.handleSubmit();
+                            }}
+                    >
+                        <FieldGroup>
+                            {error && <FieldError>{error}</FieldError>}
+                            <form.Field
+                                name="email"
+                                children={(field) => {
+                                    const isInvalid = 
+                                        field.state.meta.isTouched && !field.state.meta.isValid;
+                                    return (
+                                        <Field data-invalid={isInvalid}>
+                                            <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                                            <Input
+                                                id={field.name}
+                                                type="email"
+                                                name={field.name}
+                                                value={field.state.value}
+                                                onBlur={field.handleBlur}
+                                                onChange={(e) => field.handleChange(e.target.value)}
+                                                aria-invalud={isInvalid}
+                                                placeholder="m@example.com"
+                                                autoComplete="email"
+                                            />
+                                            {isInvalid && (
+                                                <FieldError errors={field.state.meta.errors} />
+                                            )}
+                                        </Field>
+                                    )
+                                }}
+                            />
+                            <form.Field
+                                name="password"
+                                children={(field) => {
+                                    const isInvalid = 
+                                        field.state.meta.isTouched && !field.state.meta.isValid;
+                                    return (
+                                        <Field data-invalid={isInvalid}>
+                                            <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                                            <Input
+                                                id={field.name}
+                                                type="password"
+                                                name={field.name}
+                                                value={field.state.value}
+                                                onBlur={field.handleBlur}
+                                                onChange={(e) => field.handleChange(e.target.value)}
+                                                aria-invalud={isInvalid}
+                                                autoComplete="new-password"
+                                            />
+                                            {isInvalid && (
+                                                <FieldError errors={field.state.meta.errors} />
+                                            )}
+                                        </Field>
+                                    )
+                                }}
+                            />
+                            <form.Field
+                                name="confirmPassword"
+                                children={(field) => {
+                                    const isInvalid = 
+                                        field.state.meta.isTouched && !field.state.meta.isValid;
+                                    return (
+                                        <Field data-invalid={isInvalid}>
+                                            <FieldLabel htmlFor={field.name}>Confirm Password</FieldLabel>
+                                            <Input
+                                                id={field.name}
+                                                type="password"
+                                                name={field.name}
+                                                value={field.state.value}
+                                                onBlur={field.handleBlur}
+                                                onChange={(e) => field.handleChange(e.target.value)}
+                                                aria-invalud={isInvalid}
+                                                autoComplete="new-password"
+                                            />
+                                            {isInvalid && (
+                                                <FieldError errors={field.state.meta.errors} />
+                                            )}
+                                        </Field>
+                                    )
+                                }}
+                            />
+                        </FieldGroup>
+                    </form>
+                </CardContent>
+                <CardFooter className="flex flex-col mt-4">
+                    <Field orientation="vertical">
+                        <form.Subscribe selector={(s) => s.isSubmitting}>
+                            {(isSubmitting) => (
+                                <Button type="submit" form="register-form" className="w-full" disabled={isSubmitting}>
+                                    {isSubmitting? "Signing up..." : "Sign Up"}
+                                </Button>
+                            )}
+                        </form.Subscribe>
+                        <Button variant="link" onClick={handleLogIn}>
+                            Already have an account?
+                        </Button>
+                    </Field>
+                </CardFooter>
+            </Card>
+        </div>
     );
 }

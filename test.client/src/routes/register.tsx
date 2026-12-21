@@ -26,6 +26,7 @@ import { currentUserQueryOptions } from '@/queries/auth';
 // Router
 export const Route = createFileRoute('/register')({
     component: RegisterPage,
+    // redirect user to homepage if already logged in
     beforeLoad: async ({ context }) => {
         const currentUser = await context.queryClient.query(currentUserQueryOptions);
         if (currentUser) throw redirect({ to: "/" });

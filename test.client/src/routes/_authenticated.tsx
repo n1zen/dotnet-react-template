@@ -6,6 +6,8 @@ import { currentUserQueryOptions } from '@/queries/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const Route = createFileRoute('/_authenticated')({
+
+    // checks if the current user is logged in
     beforeLoad: async ({ context }) => {
         const currentUser = await context.queryClient.query(currentUserQueryOptions);
         if (!currentUser) {
@@ -27,6 +29,7 @@ function AuthenticatedLayout() {
         await navigate({ to: "/login" });
     }
 
+    // logs out the user
     const logoutMutation = useMutation({
         mutationFn: logout,
         onSuccess: leaveSession,
@@ -40,6 +43,7 @@ function AuthenticatedLayout() {
         logoutMutation.mutate();
     }
 
+    // return authenticated root page
     return(
         <div>
             <div>

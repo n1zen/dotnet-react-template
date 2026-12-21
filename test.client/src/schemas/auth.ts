@@ -1,5 +1,6 @@
 import * as z from 'zod';
 
+// password rules
 const passwordSchema = z
     .string()
     .min(6, 'Password must be at least 6 characters.')
@@ -8,11 +9,13 @@ const passwordSchema = z
     .refine((val) => /[0-9]/.test(val), 'Must contain a number.')
     .refine((val) => /[^a-zA-Z0-9]/.test(val), 'Must contain a special character.');
 
+// login structure and schema
 export const loginSchema = z.object({
     email: z.email(),
     password: z.string().min(1, 'Password is required.')
 });
 
+// register structure and schema
 export const registerSchema = z.object({
     email: z.email(),
     password: passwordSchema,
@@ -22,6 +25,7 @@ export const registerSchema = z.object({
     path: ['confirmPassword']
 });
 
+// current user structure and schema
 export const userSchema = z.object({
     email: z.email(),
     isEmailConfirmed: z.boolean()

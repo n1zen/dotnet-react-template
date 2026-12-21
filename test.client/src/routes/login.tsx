@@ -30,6 +30,7 @@ function LoginPage() {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
 
+    // calls Login user API
     const loginMutation = useMutation({
         mutationFn: login,
         onSuccess: async () => {
@@ -38,6 +39,7 @@ function LoginPage() {
         },
     });
 
+    // Login form submission and validations
     const form = useForm({
         defaultValues: {
             email: "",
@@ -51,6 +53,7 @@ function LoginPage() {
         }
     });
 
+    // create an account
     const handleSignUp = async () => {
         await navigate({ to: '/register' })
     };

@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { register, getErrorMessage } from '../api/auth';
 import { registerSchema } from '../schemas/auth';
 
+// Router
 export const Route = createFileRoute('/register')({
     component: RegisterPage,
 });
@@ -29,6 +30,7 @@ export const Route = createFileRoute('/register')({
 function RegisterPage() {
     const navigate = useNavigate();
     
+    // calls register account API
     const registerMutation = useMutation({
         mutationFn: register,
         onSuccess: async () => {
@@ -36,6 +38,7 @@ function RegisterPage() {
         }
     }); 
 
+    // Form submission and validation
     const form = useForm({
         defaultValues: {
             email: "",
@@ -50,6 +53,7 @@ function RegisterPage() {
         }
     });
 
+    // go to login
     const handleLogIn = async () => {
         await navigate({ to: '/login' })
     }

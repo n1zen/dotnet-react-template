@@ -1,13 +1,11 @@
 import { Outlet, createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import axios from "axios";
 
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-
 import { getErrorMessage, logout } from '../api/auth';
 import { currentUserQueryOptions } from '@/queries/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Separator } from '@base-ui/react/separator';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/sidebar/app-sidebar';
 
 export const Route = createFileRoute('/_authenticated')({
 
@@ -49,19 +47,21 @@ function AuthenticatedLayout() {
 
     // return authenticated root page
     return(
-        <div className="mx-auto max-w-3xl">
-            <header className="flex items-center justify-between py-2">
-                <p>{currentUser.email}</p>
-                <Button type='button' size="sm" onClick={handleLogout} disabled={logoutMutation.isPending}>
-                    {logoutMutation.isPending && <Spinner />}
-                    {logoutMutation.isPending ? 'Logging out...' : 'Log out'}
-                </Button>
-            </header>
-            <Separator />
-            {logoutMutation.error && <p role='alert'>{getErrorMessage(logoutMutation.error)}</p>}
-            <main className="py-2">
-                <Outlet />
-            </main>
-        </div>
+        <SidebarProvider>
+            <AppSidebar 
+                email={currentUser.email} 
+                onLogout={handleLogout}
+                isLoggingOut={logoutMutation.isPending}
+            />
+            <SidebarInset>
+                <header className="flex items-center gap-2 border-b p-2">
+                    <SidebarTrigger />
+                </header>
+                <div className="mx-auto w-full max-w-3xl p-4">
+                    {logoutMutation.error && <p role="alert">{getErrorMessage(logoutMutation.error)}</p>}
+                    <Outlet />
+                </div>
+            </SidebarInset>
+        </SidebarProvider>
     );
 }

@@ -2,6 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { forecastQueryOptions } from '@/queries/weather';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { DataTable } from '@/components/data-table/data-table';
+import { columns } from '@/components/weather/columns';
 
 export const Route = createFileRoute('/_authenticated/')({
     
@@ -23,26 +25,7 @@ function App() {
         <div>
             <h1 id="tableLabel">Weather forecast</h1>
             <p>This component demonstrates fetching data from the server.</p>
-            <table aria-labelledby="tableLabel">
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Temp. (C)</th>
-                        <th>Temp. (F)</th>
-                        <th>Summary</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {forecasts.map(forecast =>
-                        <tr key={forecast.date}>
-                            <td>{forecast.date}</td>
-                            <td>{forecast.temperatureC}</td>
-                            <td>{forecast.temperatureF}</td>
-                            <td>{forecast.summary}</td>
-                         </tr>
-                     )}
-                </tbody>
-            </table>
+            <DataTable columns={columns} data={forecasts}/>
         </div>
     );
 }

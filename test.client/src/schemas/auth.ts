@@ -18,6 +18,8 @@ export const loginSchema = z.object({
 // register structure and schema
 export const registerSchema = z.object({
     email: z.email(),
+    userName: z.string().regex(/^[a-zA-Z0-9._-]+$/, "No spaces or special characters."),
+    fullName: z.string(),
     password: passwordSchema,
     confirmPassword: z.string()
 }).refine((data) => data.password === data.confirmPassword, {
@@ -28,7 +30,10 @@ export const registerSchema = z.object({
 // current user structure and schema
 export const userSchema = z.object({
     email: z.email(),
-    isEmailConfirmed: z.boolean()
+    id: z.string(),
+    userName: z.string(),
+    fullName: z.string(),
+    roles: z.array(z.string())
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;

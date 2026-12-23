@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router';
 import { useForm } from '@tanstack/react-form';
 
 import { Button } from '@/components/ui/button';
@@ -8,12 +8,12 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-    CardFooter
 } from '@/components/ui/card';
 import {
     Field,
     FieldGroup,
     FieldLabel,
+    FieldDescription,
     FieldError
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -60,95 +60,90 @@ function LoginPage() {
         }
     });
 
-    // create an account
-    const handleSignUp = async () => {
-        await navigate({ to: '/register' })
-    };
-
     return(
-        <div className='flex items-center justify-center my-16'>
-            <Card className='w-full max-w-sm'>
-                <CardHeader>
-                    <CardTitle>Login to your account</CardTitle>
-                    <CardDescription>
-                        Enter your email and password below to login to your account
-                    </CardDescription>
-                </CardHeader>   
-                <CardContent>
-                    <form id="login-form" noValidate
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            form.handleSubmit();
-                        }}
-                    >
-                        <FieldGroup>
-                            {loginMutation.error && <FieldError>{getErrorMessage(loginMutation.error)}</FieldError>}
-                            <form.Field
-                                name="email"
-                                children={(field) => {
-                                    const isInvalid =
-                                        field.state.meta.isTouched && !field.state.meta.isValid;
-                                    return (
-                                        <Field data-invalid={isInvalid}>
-                                            <FieldLabel htmlFor={field.name}>Email</FieldLabel>
-                                            <Input
-                                                id={field.name}
-                                                type="email"
-                                                name={field.name}
-                                                value={field.state.value}
-                                                onBlur={field.handleBlur}
-                                                onChange={(e) => field.handleChange(e.target.value)}
-                                                aria-invalid={isInvalid}
-                                                placeholder="m@example.com"
-                                                autoComplete={field.name}
-                                            />
-                                            {isInvalid && (
-                                                <FieldError errors={field.state.meta.errors} />
-                                            )}
-                                        </Field>
-                                    )
+        <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+            <div className="w-full max-w-sm">
+                <div className="flex flex-col gap-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Login to your account</CardTitle>
+                            <CardDescription>
+                                Enter your email to login to your account
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <form id="login-form" noValidate
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    form.handleSubmit();
                                 }}
-                            />
-                            <form.Field
-                                name="password"
-                                children={(field) => {
-                                    const isInvalid =
-                                        field.state.meta.isTouched && !field.state.meta.isValid;
-                                    return (
-                                        <Field data-invalid={isInvalid}>
-                                            <FieldLabel htmlFor={field.name}>Password</FieldLabel>
-                                            <Input
-                                                id={field.name}
-                                                type="password"
-                                                name={field.name}
-                                                value={field.state.value}
-                                                onBlur={field.handleBlur}
-                                                onChange={(e) => field.handleChange(e.target.value)}
-                                                aria-invalid={isInvalid}
-                                                autoComplete="current-password"
-                                            />
-                                            {isInvalid && (
-                                                <FieldError errors={field.state.meta.errors} />
-                                            )}
-                                        </Field>
-                                    )
-                                }}
-                            />
-                        </FieldGroup>
-                    </form>
-                </CardContent>
-                <CardFooter className='flex flex-col mt-4'>
-                    <Field orientation="vertical">
-                        <Button type="submit" form="login-form" className="w-full" disabled={loginMutation.isPending}>
-                            {loginMutation.isPending && <Spinner />}
-                            {loginMutation.isPending ? "Logging in..." : "Log In"}
-                        </Button>
-                        <Button variant="link" onClick={handleSignUp}>
-                            Don't have an account?
-                        </Button>
-                    </Field>
-                </CardFooter>
-            </Card>
+                            >
+                                <FieldGroup>
+                                    {loginMutation.error && <FieldError>{getErrorMessage(loginMutation.error)}</FieldError>}
+                                    <form.Field
+                                        name="email"
+                                        children={(field) => {
+                                            const isInvalid = 
+                                                field.state.meta.isTouched && !field.state.meta.isValid;
+                                            return (
+                                                <Field>
+                                                    <FieldLabel htmlFor="email">Email</FieldLabel>
+                                                    <Input
+                                                        id={field.name}
+                                                        type="email"
+                                                        value={field.state.value}
+                                                        onBlur={field.handleBlur}
+                                                        onChange={(e) => field.handleChange(e.target.value)}
+                                                        aria-invalid={isInvalid}
+                                                        placeholder="example@example.com"
+                                                        autoComplete={field.name}
+                                                    />
+                                                    {isInvalid && (
+                                                        <FieldError errors={field.state.meta.errors} />
+                                                    )}
+                                                </Field>   
+                                            );
+                                        }}
+                                    />
+                                    <form.Field
+                                        name="password"
+                                        children={(field) => {
+                                            const isInvalid = 
+                                                field.state.meta.isTouched && !field.state.meta.isValid;
+                                            return (
+                                                <Field>
+                                                    <FieldLabel htmlFor="password">Password</FieldLabel>
+                                                    <Input
+                                                        id={field.name}
+                                                        type="password"
+                                                        value={field.state.value}
+                                                        onBlur={field.handleBlur}
+                                                        onChange={(e) => field.handleChange(e.target.value)}
+                                                        aria-invalid={isInvalid}
+                                                        autoComplete="current-password"
+                                                    />
+                                                    {isInvalid && (
+                                                        <FieldError errors={field.state.meta.errors} />
+                                                    )}
+                                                </Field>   
+                                            );
+                                        }}
+                                    />
+                                    <Field>
+                                        <Button type="submit" form="login-form" disabled={loginMutation.isPending}>
+                                            {loginMutation.isPending && (<Spinner />)}
+                                            {loginMutation.isPending ? "Logging in..." : "Login"}
+                                        </Button>
+                                        <FieldDescription className="text-center">
+                                            Don&apos;t have an account? <Link to="/register">Sign up</Link>
+                                        </FieldDescription>
+                                    </Field>
+                                </FieldGroup>
+                            </form>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
         </div>
     );
 }

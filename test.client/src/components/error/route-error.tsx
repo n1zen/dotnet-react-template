@@ -11,8 +11,7 @@ import {
 import {
     Button
 } from "../ui/button";
-import { SpamIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { OctagonX } from "lucide-react";
 
 import { getErrorMessage } from "@/api/auth";
 
@@ -22,7 +21,7 @@ export function RouteError({ error }: ErrorComponentProps) {
     return (
         <div className="flex items-center justify-center my-16 flex-col gap-4">
             <Alert variant="destructive">
-                <HugeiconsIcon icon={SpamIcon}/>
+                <OctagonX />
                 <AlertTitle>An error occurred</AlertTitle>
                 <AlertDescription>{getErrorMessage(error)}</AlertDescription>
                 <AlertAction>

@@ -23,8 +23,7 @@ import { loginSchema } from '../schemas/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { currentUserQueryOptions } from '@/queries/auth';
 import { Spinner } from '@/components/ui/spinner';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { UserGroup02Icon } from '@hugeicons/core-free-icons';
+import { GalleryVerticalEnd } from 'lucide-react';
 
 export const Route = createFileRoute('/login')({
     component: LoginPage,
@@ -67,7 +66,7 @@ function LoginPage() {
             <div className="flex w-full max-w-sm flex-col gap-6">
                 <a href="#" className="flex items-center gap-2 self-center font-medium">
                     <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                        <HugeiconsIcon icon={UserGroup02Icon} className="size-4"/>
+                        <GalleryVerticalEnd className="size-4"/>
                     </div>
                     Acme Inc.
                 </a>

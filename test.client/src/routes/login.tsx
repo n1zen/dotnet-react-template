@@ -23,6 +23,8 @@ import { loginSchema } from '../schemas/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { currentUserQueryOptions } from '@/queries/auth';
 import { Spinner } from '@/components/ui/spinner';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { UserGroup02Icon } from '@hugeicons/core-free-icons';
 
 export const Route = createFileRoute('/login')({
     component: LoginPage,
@@ -61,14 +63,20 @@ function LoginPage() {
     });
 
     return(
-        <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-            <div className="w-full max-w-sm">
+        <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
+            <div className="flex w-full max-w-sm flex-col gap-6">
+                <a href="#" className="flex items-center gap-2 self-center font-medium">
+                    <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                        <HugeiconsIcon icon={UserGroup02Icon} className="size-4"/>
+                    </div>
+                    Acme Inc.
+                </a>
                 <div className="flex flex-col gap-6">
                     <Card>
-                        <CardHeader>
-                            <CardTitle>Login to your account</CardTitle>
+                        <CardHeader className="text-center">
+                            <CardTitle className="text-xl">Welcome back</CardTitle>
                             <CardDescription>
-                                Enter your email to login to your account
+                                Login to your account
                             </CardDescription>
                         </CardHeader>
                         <CardContent>

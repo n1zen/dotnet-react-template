@@ -52,10 +52,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Map Identity API Endpoints
-app.MapGroup("/api/auth")
-    .MapIdentityApi<AppUser>();
-
 app.MapFallbackToFile("/index.html");
 
 app.Run();

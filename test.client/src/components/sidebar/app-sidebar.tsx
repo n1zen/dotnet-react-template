@@ -1,20 +1,14 @@
 import { Link, useMatchRoute } from "@tanstack/react-router";
 
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
 import {
     Sidebar, SidebarContent, SidebarFooter, SidebarGroup,
     SidebarGroupContent, SidebarHeader, SidebarMenu,
     SidebarMenuButton, SidebarMenuItem, useSidebar
 } from "@/components/ui/sidebar";
+import { type NavUserProps } from "@/schemas/props";
+import { NavUser } from "./nav-user";
 
-type AppSidebarProps = {
-    email: string;
-    onLogout: () => void;
-    isLoggingOut: boolean;
-};
-
-export function AppSidebar({ email, onLogout, isLoggingOut }: AppSidebarProps) {
+export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
     const matchRoute = useMatchRoute();
     const { setOpenMobile } = useSidebar();
 
@@ -43,11 +37,7 @@ export function AppSidebar({ email, onLogout, isLoggingOut }: AppSidebarProps) {
             </SidebarContent>
             
             <SidebarFooter>
-                <p className="truncate px-2">{email}</p>
-                <Button type="button" size="sm" onClick={onLogout} disabled={isLoggingOut}>
-                    {isLoggingOut && <Spinner />}
-                    {isLoggingOut ? "Logging out..." : "Log out"}
-                </Button>
+                <NavUser user={user} onLogout={onLogout} isLoggingOut={isLoggingOut} />
             </SidebarFooter>
         </Sidebar>
     );

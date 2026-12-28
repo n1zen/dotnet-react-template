@@ -6,6 +6,7 @@ import { currentUserQueryOptions } from '@/queries/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/sidebar/app-sidebar';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 export const Route = createFileRoute('/_authenticated')({
 
@@ -56,6 +57,9 @@ function AuthenticatedLayout() {
             <SidebarInset>
                 <header className="flex items-center gap-2 border-b p-2">
                     <SidebarTrigger />
+                    <div className="ml-auto">
+                        <ThemeToggle />
+                    </div>
                 </header>
                 <div className="mx-auto w-full max-w-3xl p-4">
                     {logoutMutation.error && <p role="alert">{getErrorMessage(logoutMutation.error)}</p>}

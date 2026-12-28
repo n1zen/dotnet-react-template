@@ -12,5 +12,5 @@ export async function getUsers(): Promise<Account[]> {
 }
 
 export async function updateUser(id: string, data: UpdateAccount): Promise<void> {
-    await api.put("/${id}", data);
+    await api.put(`/${id}`, data);
 } 

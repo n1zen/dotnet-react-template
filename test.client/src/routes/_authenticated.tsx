@@ -49,7 +49,7 @@ function AuthenticatedLayout() {
     return(
         <SidebarProvider>
             <AppSidebar 
-                email={currentUser.email} 
+                user={currentUser}
                 onLogout={handleLogout}
                 isLoggingOut={logoutMutation.isPending}
             />

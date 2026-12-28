@@ -15,14 +15,10 @@ import {
     DropdownMenuItem,
     DropdownMenuSeparator
 }  from "@/components/ui/dropdown-menu";
+import { type NavUserProps } from "@/schemas/props";
 import { type User } from "@/schemas/auth";
 import { Spinner } from "../ui/spinner";
 
-type NavUserProps = {
-    user: User;
-    onLogout: () => void;
-    isLoggingOut: boolean;
-};
 
 function UserInfo({ user }: { user: User }) {
     return(

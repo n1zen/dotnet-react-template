@@ -28,7 +28,6 @@ function AccountsPage() {
     return (
         <div>
             <h1 id="tableLabel">Accounts</h1>
-            <p>This component demonstrates fetching data from the server.</p>
             <DataTable columns={columns} data={users}/>
         </div>
     );

@@ -8,6 +8,7 @@ import {
 import { type NavUserProps } from "@/schemas/props";
 import { NavUser } from "./nav-user";
 import { GalleryVerticalEnd } from "lucide-react";
+import { Separator } from "../ui/separator";
 
 export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
     const matchRoute = useMatchRoute();
@@ -27,7 +28,7 @@ export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
             <SidebarContent>
                 <SidebarGroup>
                     <SidebarGroupContent>
-                        <SidebarMenu>
+                        <SidebarMenu className="gap-2">
                             <SidebarMenuItem>
                                 <SidebarMenuButton
                                     render={<Link to="/" />}
@@ -38,6 +39,8 @@ export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
                         {user.roles.includes("Admin") && (
+                            <>
+                            <Separator />
                             <SidebarMenuItem>
                                 <SidebarMenuButton
                                     render={<Link to="/accounts" />}
@@ -47,6 +50,7 @@ export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
                                     Accounts
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
+                            </>
                         )}
                         </SidebarMenu>
                     </SidebarGroupContent>

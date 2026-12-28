@@ -12,6 +12,9 @@ import './index.css'
 import { RouteError } from './components/error/route-error';
 import { RoutePending } from './components/info/route-pending';
 
+// Theme 
+import { ThemeProvider } from './components/theme/theme-provider';
+
 // Query
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -51,8 +54,10 @@ declare module '@tanstack/react-router' {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </ThemeProvider>
   </StrictMode>,
 )

@@ -25,7 +25,7 @@ namespace test.Server.Data
             var admin = await userManager.FindByEmailAsync(email);
             if (admin is null)
             {
-                admin = new AppUser { UserName = email, Email = email, FullName = "Administrator" };
+                admin = new AppUser { UserName = "admin", Email = email, FullName = "Administrator" };
                 Check(await userManager.CreateAsync(admin, password));
             }
 

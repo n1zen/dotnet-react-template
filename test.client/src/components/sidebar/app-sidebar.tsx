@@ -37,6 +37,7 @@ export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
                                     Weather
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
+                        {user.roles.includes("Admin") && (
                             <SidebarMenuItem>
                                 <SidebarMenuButton
                                     render={<Link to="/accounts" />}
@@ -46,6 +47,7 @@ export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
                                     Accounts
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
+                        )}
                         </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>

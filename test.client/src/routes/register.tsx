@@ -50,6 +50,8 @@ function RegisterPage() {
     const form = useForm({
         defaultValues: {
             email: "",
+            fullName: "",
+            userName: "",
             password: "",
             confirmPassword: ""
         },
@@ -87,6 +89,56 @@ function RegisterPage() {
                             >
                                 <FieldGroup>
                                     {registerMutation.error && <FieldError>{getErrorMessage(registerMutation.error)}</FieldError>}
+                                    <form.Field
+                                        name="fullName"
+                                        children={(field) => {
+                                            const isInvalid = 
+                                                field.state.meta.isTouched && !field.state.meta.isValid;
+                                            return (
+                                                <Field>
+                                                    <FieldLabel htmlFor="fullName">Full Name</FieldLabel>
+                                                    <Input
+                                                        id={field.name}
+                                                        type="text"
+                                                        value={field.state.value}
+                                                        onBlur={field.handleBlur}
+                                                        onChange={(e) => field.handleChange(e.target.value)}
+                                                        aria-invalid={isInvalid}
+                                                        placeholder="Juan Dela Cruz"
+                                                        autoComplete={field.name}
+                                                    />
+                                                    {isInvalid && (
+                                                        <FieldError errors={field.state.meta.errors} />
+                                                    )}
+                                                </Field>   
+                                            );
+                                        }}
+                                    />
+                                    <form.Field
+                                        name="userName"
+                                        children={(field) => {
+                                            const isInvalid = 
+                                                field.state.meta.isTouched && !field.state.meta.isValid;
+                                            return (
+                                                <Field>
+                                                    <FieldLabel htmlFor="userName">User Name</FieldLabel>
+                                                    <Input
+                                                        id={field.name}
+                                                        type="text"
+                                                        value={field.state.value}
+                                                        onBlur={field.handleBlur}
+                                                        onChange={(e) => field.handleChange(e.target.value)}
+                                                        aria-invalid={isInvalid}
+                                                        placeholder="JuanDC101"
+                                                        autoComplete={field.name}
+                                                    />
+                                                    {isInvalid && (
+                                                        <FieldError errors={field.state.meta.errors} />
+                                                    )}
+                                                </Field>   
+                                            );
+                                        }}
+                                    />
                                     <form.Field
                                         name="email"
                                         children={(field) => {
@@ -168,7 +220,7 @@ function RegisterPage() {
                                         Must be at least 8 characters long.
                                     </FieldDescription>
                                     <Field>
-                                        <Button type="submit" form="login-form" disabled={registerMutation.isPending}>
+                                        <Button type="submit" form="register-form" disabled={registerMutation.isPending}>
                                             {registerMutation.isPending && (<Spinner />)}
                                             {registerMutation.isPending ? "Signing up..." : "Create an account"}
                                         </Button>

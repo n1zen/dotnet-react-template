@@ -3,25 +3,25 @@ import { userSchema, type LoginInput, type RegisterInput, type User } from '../s
 import { apiErrorSchema } from '../schemas/error';
 
 const api = axios.create({
-    baseURL: `/api/auth`
+    baseURL: `/api/account`
 });
 
 export async function login(data: LoginInput): Promise<void> {
-    await api.post('/login', data, {
-        params: { useCookies: true },
-    });
+    await api.post('/login', data);
 }
 
 export async function register(data: RegisterInput): Promise<void> {
     await api.post('/register', {
         email: data.email,
+        userName: data.userName,
+        fullName: data.fullName,
         password: data.password
     });
 }
 
 export async function getCurrentUser(): Promise<User | null> {
     try {
-        const response = await api.get('/manage/info');
+        const response = await api.get('/me');
         return userSchema.parse(response.data);
     } catch (err) {
         if (axios.isAxiosError(err) && err.response?.status === 401) {
@@ -32,9 +32,7 @@ export async function getCurrentUser(): Promise<User | null> {
 }
 
 export async function logout(): Promise<void> {
-    await api.post('/account/logout', null, {
-        baseURL: '/api'
-    });
+    await api.post('/logout');
 }
 
 export function getErrorMessage(error: unknown): string {

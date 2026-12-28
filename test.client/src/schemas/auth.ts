@@ -3,7 +3,7 @@ import * as z from 'zod';
 // password rules
 const passwordSchema = z
     .string()
-    .min(6, 'Password must be at least 6 characters.')
+    .min(8, 'Password must be at least 8 characters.')
     .refine((val) => /[A-Z]/.test(val), 'Must contain an uppercase letter.')
     .refine((val) => /[a-z]/.test(val), 'Must contain a lowercase letter.')
     .refine((val) => /[0-9]/.test(val), 'Must contain a number.')
@@ -18,8 +18,8 @@ export const loginSchema = z.object({
 // register structure and schema
 export const registerSchema = z.object({
     email: z.email(),
-    userName: z.string().regex(/^[a-zA-Z0-9._-]+$/, "No spaces or special characters."),
-    fullName: z.string(),
+    userName: z.string().regex(/^[a-zA-Z0-9._-]*$/, "No spaces or special characters.").min(1, "Username is required."),
+    fullName: z.string().trim().min(1, "Fullname is required."),
     password: passwordSchema,
     confirmPassword: z.string()
 }).refine((data) => data.password === data.confirmPassword, {

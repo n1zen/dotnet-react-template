@@ -37,6 +37,15 @@ export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
                                     Weather
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton
+                                    render={<Link to="/accounts" />}
+                                    isActive={!!matchRoute({ to: "/accounts" })}
+                                    onClick={() => setOpenMobile(false)}
+                                >
+                                    Accounts
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
                         </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>

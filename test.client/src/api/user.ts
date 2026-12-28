@@ -6,7 +6,7 @@ const api = axios.create({
     baseURL: `/api/users`
 });
 
-export async function getUsers(): Promise<Account[] | null> {
+export async function getUsers(): Promise<Account[]> {
     const response = await api.get("");
     return z.array(accountSchema).parse(response.data);
 }

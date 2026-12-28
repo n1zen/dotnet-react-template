@@ -1,6 +1,6 @@
 import axios from "axios";
 import * as z from "zod";
-import { accountSchema, type Account } from "@/schemas/user";
+import { accountSchema, type Account } from "@/schemas/account";
 
 const api = axios.create({
     baseURL: `/api/users`

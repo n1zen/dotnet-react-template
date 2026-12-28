@@ -1,4 +1,4 @@
-import { getUsers } from "@/api/user";
+import { getUsers } from "@/api/account";
 import { queryOptions } from "@tanstack/react-query";
 
 export const usersQueryOptions = queryOptions({

@@ -57,7 +57,7 @@ namespace test.Server.Controllers
         }
 
         [Authorize]
-        [HttpPost("me")]
+        [HttpGet("me")]
         public async Task<ActionResult<UserResponse>> Me()
         {
             var user = await _userManager.GetUserAsync(User);

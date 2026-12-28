@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/sidebar";
 import { type NavUserProps } from "@/schemas/props";
 import { NavUser } from "./nav-user";
+import { GalleryVerticalEnd } from "lucide-react";
 
 export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
     const matchRoute = useMatchRoute();
@@ -15,7 +16,12 @@ export function AppSidebar({ user, onLogout, isLoggingOut }: NavUserProps) {
     return(
         <Sidebar>
             <SidebarHeader>
-                <span className="px-2 font-semibold">My App</span>
+                <Link to="/" className="flex items-center gap-2 font-medium ml-2 my-2">
+                    <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                        <GalleryVerticalEnd className="size-4"/>
+                    </div>
+                    Acme Inc.
+                </Link>
             </SidebarHeader>
 
             <SidebarContent>

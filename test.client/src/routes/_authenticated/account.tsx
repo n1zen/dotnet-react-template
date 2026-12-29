@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { useSuspenseQuery } from "@tanstack/react-query";
 import * as z from "zod";
@@ -5,6 +6,8 @@ import * as z from "zod";
 import { usersQueryOptions } from '@/queries/account';
 import { type Account } from "@/schemas/account";
 import { AccountForm } from '@/components/account/account-form';
+import { DeleteAccDialog } from "@/components/account/delete-account-dialog";
+import { Button } from "@/components/ui/button";
 
 
 export const Route = createFileRoute('/_authenticated/account')({
@@ -40,7 +43,21 @@ function OtherAccount({ id }: { id: string }) {
 }
 
 function AccountDetails({ account }: { account: Account }) {
+    const [open, setOpen] = useState(false);
     return(
-        <AccountForm key={account.id} account={account} />
+        <>
+            <AccountForm key={account.id} account={account} />
+
+            <Button type="button" variant="destructive" className="mt-4" onClick={() => setOpen(true)}>
+                Delete account
+            </Button>
+
+            <DeleteAccDialog
+                key={account.id}
+                account={account}
+                open={open}
+                onOpenChange={setOpen}
+            />
+        </>
     );
 }

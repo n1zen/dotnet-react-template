@@ -5,3 +5,10 @@ export type NavUserProps = {
     onLogout: () => void;
     isLoggingOut: boolean;
 };
+
+import { type Account } from "@/schemas/account";
+export type DeleteAccDialogProps = {
+    account: Account;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+}

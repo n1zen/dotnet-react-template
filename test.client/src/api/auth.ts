@@ -44,6 +44,10 @@ export function getErrorMessage(error: unknown): string {
         return 'Invalid email or password.';
     }
 
+    if (error.response?.status === 409 && typeof error.response.data === "string") {
+        return error.response.data;
+    }
+
     const result = apiErrorSchema.safeParse(error.response?.data);
     if (!result.success) return fallback;
 

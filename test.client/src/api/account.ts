@@ -14,3 +14,7 @@ export async function getUsers(): Promise<Account[]> {
 export async function updateUser(id: string, data: UpdateAccount): Promise<void> {
     await api.put(`/${id}`, data);
 } 
+
+export async function deleteUser(id: string): Promise<void> {
+    await api.delete(`/${id}`);
+}

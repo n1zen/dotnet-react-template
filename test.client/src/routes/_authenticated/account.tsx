@@ -4,6 +4,7 @@ import * as z from "zod";
 
 import { usersQueryOptions } from '@/queries/account';
 import { type Account } from "@/schemas/account";
+import { AccountForm } from '@/components/account/account-form';
 
 
 export const Route = createFileRoute('/_authenticated/account')({
@@ -40,9 +41,6 @@ function OtherAccount({ id }: { id: string }) {
 
 function AccountDetails({ account }: { account: Account }) {
     return(
-        <div>
-            <h1>{account.fullName}</h1>
-            <p>{account.email}</p>
-        </div>
+        <AccountForm key={account.id} account={account} />
     );
 }

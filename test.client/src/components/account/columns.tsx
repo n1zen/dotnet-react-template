@@ -13,6 +13,7 @@ import {
     DropdownMenuSeparator
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 
 const columnHelper = createColumnHelper<DataTableFeatures, Account>();
 
@@ -34,7 +35,7 @@ export const columns = columnHelper.columns([
     columnHelper.display({
         header: "Actions",
         id: "actions",
-        cell: () => {
+        cell: (info) => {
             return (
                 <DropdownMenu>
                     <DropdownMenuTrigger
@@ -46,7 +47,11 @@ export const columns = columnHelper.columns([
                     <DropdownMenuContent align="end">
                         <DropdownMenuGroup>
                             <DropdownMenuLabel className="text-center">Actions</DropdownMenuLabel>
-                            <DropdownMenuItem className="justify-center">Edit</DropdownMenuItem>
+                            <DropdownMenuItem 
+                                render={<Link to="/account" search={{ id: info.row.original.id }} />}
+                                className="justify-center">
+                                Edit
+                            </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem className="justify-center">Delete</DropdownMenuItem>
                         </DropdownMenuGroup>

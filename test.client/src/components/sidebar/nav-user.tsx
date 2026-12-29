@@ -1,4 +1,5 @@
 import { BadgeCheck, ChevronsUpDown, CircleUser, LogOut } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 import {
     SidebarMenu,
@@ -54,7 +55,7 @@ export function NavUser({ user, onLogout, isLoggingOut }: NavUserProps) {
                             </DropdownMenuLabel>
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem disabled>
+                        <DropdownMenuItem render={<Link to="/account" />}>
                             <BadgeCheck />
                             Account
                         </DropdownMenuItem>
